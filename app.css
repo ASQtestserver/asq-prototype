@@ -1053,3 +1053,6 @@ body:has(#bag:not([hidden])) .toast{opacity:0!important}
 a.wnext-go{display:inline-block;z-index:1}
 @media (hover:none){.wnext{cursor:default}.wnext-go{padding:15px 34px}}
 @media (hover:none){.wnext:hover .wnext-go{background:rgba(255,255,255,.55);color:var(--ink);border-color:rgba(30,28,60,.35)}.wnext-go:active{background:var(--navy)!important;color:#fff!important}}
+
+/* landing: nothing is selectable, no iOS callout or magnifier */
+.land,.land *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}

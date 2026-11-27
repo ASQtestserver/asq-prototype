@@ -331,6 +331,7 @@ function landing(find){
   sec.classList.add('res'); st.textContent=L.world; hq.textContent=collName(slug); box.innerHTML=''; $('#lQ').classList.remove('out'); void $('#lQ').offsetWidth; $('#lQ').classList.add('in');
   if(fl){var c=pal[pal.length-1]; for(var k=0;k<18;k++){var an=k/18*6.2832; fl.splat(.5+Math.cos(an)*.02,.5+Math.sin(an)*.02,Math.cos(an)*120,Math.sin(an)*120,[c[0]*.3,c[1]*.3,c[2]*.3],.008)}}
   setTimeout(function(){ $('#lWhite').classList.add('on'); var t0=performance.now(); (function wf(now){var k=Math.min(1,(now-t0)/900); if(fl) fl.white=k*k; if(k<1) requestAnimationFrame(wf)})(t0); setTimeout(function(){location.hash='#w-'+slug},reduce?50:980) },reduce?300:1700); }
+ sec.addEventListener('selectstart',function(e){e.preventDefault()}); sec.addEventListener('contextmenu',function(e){e.preventDefault()}); sec.addEventListener('dblclick',function(e){e.preventDefault(); var s=window.getSelection&&window.getSelection(); if(s&&s.removeAllRanges) s.removeAllRanges()});
  sec.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse') return; var r=sec.getBoundingClientRect(); mx=pmx=(e.clientX-r.left)/W; my=pmy=(e.clientY-r.top)/H; moved=false});
  sec.addEventListener('pointermove',function(e){var r=sec.getBoundingClientRect(); mx=(e.clientX-r.left)/W; my=(e.clientY-r.top)/H; moved=true; if(e.pointerType!=='mouse') return; cur.style.transform='translate('+(e.clientX-r.left)+'px,'+(e.clientY-r.top)+'px)'; cur.classList.add('on')});
  sec.addEventListener('pointerleave',function(){cur.classList.remove('on')});
