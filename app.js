@@ -389,7 +389,7 @@ function world(slug){
   (picks.length?'<section class="picks"><div class="tier-h"><span>'+L.pick+'</span><i></i></div><div class="grid g3">'+picks.map(function(p){return card(p)}).join('')+'</div></section>':'')+
   '<div class="wlist"><div class="wbar"><a class="link" href="#boutique">'+L.back+'</a>'+(kinds.length>1?'<div class="wsw">'+['',].concat(kinds).map(function(k){return '<button data-wk="'+k+'" aria-pressed="'+(WK===k)+'">'+(k?t('k.'+k):L.all)+'</button>'}).join('')+'</div>':'<span></span>')+'<span class="num wcount">'+list.length+' '+t('results')+'</span></div>'+
   '<div class="grid">'+list.map(function(p){return card(p)}).join('')+'</div></div>'+
-  '<a class="wnext" id="wNext" href="#w-'+nx+'" style="--tint:'+TINT[nx]+'"><canvas id="nfx" aria-hidden="true"></canvas><span>'+L.next+'</span><h2>'+collName(nx)+'</h2><p>'+((KVL[lang]||KVL.en)[nx]||L.line)+'</p><em class="wnext-go">'+L.enter+'</em></a></div>'+footer();
+  '<div class="wnext" id="wNext" data-href="#w-'+nx+'" style="--tint:'+TINT[nx]+'"><canvas id="nfx" aria-hidden="true"></canvas><span>'+L.next+'</span><h2>'+collName(nx)+'</h2><p>'+((KVL[lang]||KVL.en)[nx]||L.line)+'</p><a class="wnext-go" href="#w-'+nx+'">'+L.enter+'</a></div></div>'+footer();
  initNext(nx);
 }
 var nRaf=0, nFl=null, NPAL={'viva':['#f08fb4','#b79be8','#f7a531','#86c063'],'star':['#1f2a55','#c9a45c','#8a8fa8'],'incense':['#8d8a94','#e9a9b6','#c9c6cf'],'musk':['#bcd3e6','#e7a9b6','#d8d4dc'],'taif-rose':['#f2a3bb','#f7c9d6','#d9d6de'],'royal-blends':['#1f2a55','#c9a45c','#7a2f3a'],'perfumery':['#2f8f8a','#7a9a3a','#c9a93a'],'safari':['#d8b98a','#4f6b4a','#9fb6c9'],'musk-abdul-samad':['#5a57b8','#a9a7e0','#c9c6d6']};
@@ -405,6 +405,9 @@ function initNext(nx){
  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(en){vis=en[0].isIntersecting},{rootMargin:'120px'}):null; if(io) io.observe(sec); else vis=true;
  sec.addEventListener('pointermove',function(e){var r=sec.getBoundingClientRect(); W=r.width;H=r.height; mx=(e.clientX-r.left)/W; my=(e.clientY-r.top)/H; if(!over){pmx=mx;pmy=my;over=true} moved=true});
  sec.addEventListener('pointerleave',function(){over=false});
+ var ptype='mouse'; sec.addEventListener('pointerdown',function(e){ptype=e.pointerType||'mouse'});
+ function puff(x,y){for(var k=0;k<18;k++){var an=k/18*6.2832+wt, c=pal[k%pal.length]; fl.splat(x+Math.cos(an)*.012,y+Math.sin(an)*.012*W/H,Math.cos(an)*190-Math.sin(an)*90,Math.sin(an)*190+Math.cos(an)*90,[c[0]*.11,c[1]*.11,c[2]*.11],.0032)}}
+ sec.addEventListener('click',function(e){ if(e.target.closest('.wnext-go')) return; if(ptype==='mouse'){location.hash=sec.getAttribute('data-href');return} var r=sec.getBoundingClientRect(); puff((e.clientX-r.left)/r.width,1-(e.clientY-r.top)/r.height)});
  sec.addEventListener('touchstart',function(e){var r=sec.getBoundingClientRect(), c=e.touches[0]; W=r.width;H=r.height; mx=pmx=(c.clientX-r.left)/W; my=pmy=(c.clientY-r.top)/H; over=true; moved=false},{passive:true});
  sec.addEventListener('touchmove',function(e){var r=sec.getBoundingClientRect(), c=e.touches[0]; W=r.width;H=r.height; mx=(c.clientX-r.left)/W; my=(c.clientY-r.top)/H; moved=true},{passive:true});
  function frame(now){
