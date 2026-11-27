@@ -1032,3 +1032,12 @@ body:has(#bag:not([hidden])) .toast{opacity:0!important}
 
 .inf-body{min-width:0;overflow-wrap:anywhere}
 @media (max-width:900px){.inf{grid-template-columns:minmax(0,1fr)}}
+
+@media (max-width:760px){
+ .l-cta{display:inline-grid;grid-auto-flow:row;grid-auto-rows:1fr;justify-content:center;justify-items:stretch;gap:12px}
+ .l-cta .l-btn{text-align:center;min-width:230px;padding:17px 20px;display:grid;place-items:center}
+ .l-w{text-align:center}.l-w span{text-align:center}
+ .land.res .l-q{top:50%;gap:20px}
+ .land.res .l-q h1{font-size:46px;line-height:1.1}
+ html[lang="ar"] .land.res .l-q h1{font-size:40px;line-height:1.4}
+}
