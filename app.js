@@ -365,11 +365,13 @@ function landing(find){
 }
 
 /* ---------- boutique: one world at a time ---------- */
-function worldTile(slug,i,arr){var it=worldItems(slug), kv=KV[slug], L=WT[lang], full=arr.length%2===1&&i===0; return '<a class="wt rv'+(full?' full':'')+'" style="--d:'+(i*.06)+'s" href="#w-'+slug+'"><div class="wt-img"><img loading="lazy" src="kv/'+slug+'.webp" alt="" style="--mx:'+kv[2]+'%"><span class="wt-go">'+L.enter+'</span></div><div class="wt-meta"><h3>'+collName(slug)+'</h3><p>'+((KVL[lang]||KVL.en)[slug]||L.line)+'</p><span class="num">'+it.length+' '+t('creations')+'</span></div></a>'}
+var FOC={'bakhoor':[50,100],'body-oud':[48,96],'care-home':[50,100],'dehn-oud':[6,56],'gifts':[0,56],'musk':[0,44],'musk-abdul-samad':[6,58],'oudacity':[2,52],'perfumery':[4,52],'qurashi-blend':[52,98],'rannat-khilkhal':[6,56],'royal-blends':[52,100],'safari':[14,70],'star':[47,95],'taif-rose':[46,100],'viva':[0,66],'white-friday':[0,62]};
+function kvM(slug){var f=FOC[slug]||[25,75], w=(f[1]-f[0])/100; return '--ma:'+(w*21/9).toFixed(3)+';--mp:'+(w>=1?50:f[0]/(1-w)).toFixed(1)+'%'}
+function worldTile(slug,i,arr){var it=worldItems(slug), kv=KV[slug], L=WT[lang], full=arr.length%2===1&&i===0; return '<a class="wt rv'+(full?' full':'')+'" style="--d:'+(i*.06)+'s" href="#w-'+slug+'"><div class="wt-img" style="'+kvM(slug)+'"><img loading="lazy" src="kv/'+slug+'.webp" alt="" style="--mx:'+kv[2]+'%"><span class="wt-go">'+L.enter+'</span></div><div class="wt-meta"><h3>'+collName(slug)+'</h3><p>'+((KVL[lang]||KVL.en)[slug]||L.line)+'</p><span class="num">'+it.length+' '+t('creations')+'</span></div></a>'}
 function boutique(){
  var L=WT[lang];
  app.innerHTML='<div class="view zone-light" data-zone="light"><div class="page-top"><span class="eyebrow">'+L.p+'</span><h1>'+L.h+'</h1></div>'+
-  '<a class="wf rv" href="#w-white-friday"><img src="kv/white-friday.webp" alt=""><div class="wf-copy"><span class="eyebrow">'+L.wf_e+'</span><h2>'+collName('white-friday')+'</h2><p>'+(KVL[lang]||KVL.en)['white-friday']+'</p><em class="wnext-go">'+L.wf_b+'</em></div></a>'+
+  '<a class="wf rv" href="#w-white-friday"><img src="kv/white-friday.webp" alt="" style="'+kvM('white-friday')+'"><div class="wf-copy"><span class="eyebrow">'+L.wf_e+'</span><h2>'+collName('white-friday')+'</h2><p>'+(KVL[lang]||KVL.en)['white-friday']+'</p><em class="wnext-go">'+L.wf_b+'</em></div></a>'+
   TIERS.map(function(tr){return '<section class="tier-sec"><div class="tier-h"><span>'+L[tr[0]]+'</span><i></i></div><div class="wgrid n'+tr[1].length+'">'+tr[1].map(worldTile).join('')+'</div></section>'}).join('')+
   '<section class="zone-light"><div class="services">'+[1,2,3,4,5].map(function(i){return '<div class="service"><b>'+t('s'+i)+'</b><span>'+t('s'+i+'p')+'</span></div>'}).join('')+'</div></section></div>'+footer();
 }
@@ -385,7 +387,7 @@ function world(slug){
  var list=reps(it.filter(function(p){return !WK||p.k===WK}).sort(function(a,b){var o=WORDER[slug]; if(o){var x=o.indexOf(a.n), y=o.indexOf(b.n); if(x<0)x=99; if(y<0)y=99; if(x!==y) return x-y} return (a.oos-b.oos)||(b.rc-a.rc)}));
  var picks=(PICK&&PICK.slug===slug?PICK.ids:[]).map(function(i){return byId[i]}).filter(Boolean);
  app.innerHTML='<div class="view zone-light" data-zone="light">'+
-  (kv?'<section class="wh kv w-'+slug+' tone-'+kv[1]+'" data-zone="light"><img id="kvImg" src="kv/'+slug+'.webp" alt="" style="--mx:'+kv[2]+'%"><div class="wh-copy side-'+kv[0]+'"'+(kv[3]?' style="--cl:'+kv[3]+'%"':'')+'><span class="eyebrow">'+t('col.eyebrow')+'</span><h1>'+collName(slug)+'</h1><p>'+((KVL[lang]||KVL.en)[slug]||L.line)+'</p></div></section>'
+  (kv?'<section class="wh kv w-'+slug+' tone-'+kv[1]+'" data-zone="light"><img id="kvImg" src="kv/'+slug+'.webp" alt="" style="--mx:'+kv[2]+'%;'+kvM(slug)+'"><div class="wh-copy side-'+kv[0]+'"'+(kv[3]?' style="--cl:'+kv[3]+'%"':'')+'><span class="eyebrow">'+t('col.eyebrow')+'</span><h1>'+collName(slug)+'</h1><p>'+((KVL[lang]||KVL.en)[slug]||L.line)+'</p></div></section>'
    :'<section class="wh plain" style="--tint:'+TINT[slug]+'"><div class="wh-copy"><span class="eyebrow">'+t('col.eyebrow')+'</span><h1>'+collName(slug)+'</h1><span class="num wh-n">'+it.length+' '+t('creations')+'</span></div>'+(rep&&img(rep)?'<div class="wh-art"><img src="'+img(rep)+'" alt=""></div>':'')+'</section>')+
   (picks.length?'<section class="picks"><div class="tier-h"><span>'+L.pick+'</span><i></i></div><div class="grid g3">'+picks.map(function(p){return card(p)}).join('')+'</div></section>':'')+
   '<div class="wlist"><div class="wbar"><a class="link" href="#boutique">'+L.back+'</a>'+(kinds.length>1?'<div class="wsw">'+['',].concat(kinds).map(function(k){return '<button data-wk="'+k+'" aria-pressed="'+(WK===k)+'">'+(k?t('k.'+k):L.all)+'</button>'}).join('')+'</div>':'<span></span>')+'<span class="num wcount">'+list.length+' '+t('results')+'</span></div>'+

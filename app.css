@@ -1056,3 +1056,11 @@ a.wnext-go{display:inline-block;z-index:1}
 
 /* landing: nothing is selectable, no iOS callout or magnifier */
 .land,.land *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+
+/* phones: every key visual is framed on its products, never cropped through them */
+@media (max-width:760px){
+ .wh.kv img{aspect-ratio:var(--ma,4/3);object-position:var(--mp,50%) 50%;width:100%;object-fit:cover}
+ .wt-img,.wt.full .wt-img{aspect-ratio:var(--ma,4/3)}
+ .wt-img img{object-position:var(--mp,50%) 50%}
+ .wf img{aspect-ratio:var(--ma,4/3);object-position:var(--mp,22%) 50%}
+}
