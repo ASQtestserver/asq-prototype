@@ -434,11 +434,14 @@ function initMaison(){
  function frame(){
   if(!document.body.contains(root)) return; msRaf=requestAnimationFrame(frame);
   var vh=window.innerHeight, rr=root.getBoundingClientRect(), hr=hero.getBoundingClientRect(), er=end.getBoundingClientRect();
-  var start=hr.bottom-rr.top-70, stop=er.top-rr.top+er.height*.47, target=Math.max(start,Math.min(stop,-rr.top+vh*.5)); if(y<0||performance.now()-t0<700){y=target; far=target} if(-rr.top<vh*.25){far=start; if(y>start){y+=(start-y)*.25}} if(target<far) target=far; else far=target;
-  if(eimg.naturalWidth){var sw=er.width, sh=er.height, sc=Math.max(sw/eimg.naturalWidth,sh/eimg.naturalHeight), dw=eimg.naturalWidth*sc, dh=eimg.naturalHeight*sc, il=Math.max(sw-dw,Math.min(0,sw*.5-WX*dw)), it=Math.max(sh-dh,Math.min(0,sh*.47-WY*dh)); eimg.style.cssText='width:'+dw.toFixed(1)+'px;height:'+dh.toFixed(1)+'px;left:'+il.toFixed(1)+'px;top:'+it.toFixed(1)+'px;inset:auto auto auto auto;left:'+il.toFixed(1)+'px;top:'+it.toFixed(1)+'px;max-width:none;object-fit:fill'}
+  var sw=er.width, sh=er.height, lnEl=root.querySelector('.ms-line'), lx=lnEl?lnEl.getBoundingClientRect().left-rr.left:sw/2, narrow=Math.abs(lx-sw/2)>4, px=sw*.5, py=sh*.47;
+  if(eimg.naturalWidth&&narrow){var ar=eimg.naturalWidth/eimg.naturalHeight, rtl=lx>sw/2, wx=rtl?1-WX:WX, dh=sh*.6, dw=dh*ar, need=Math.max(lx/wx,(sw-lx)/(1-wx)); if(dw<need){dw=need;dh=dw/ar} px=lx; py=WY*dh; eimg.style.cssText='width:'+dw.toFixed(1)+'px;height:'+dh.toFixed(1)+'px;inset:auto;left:'+(lx-wx*dw).toFixed(1)+'px;top:0;max-width:none;object-fit:fill;transform:'+(rtl?'scaleX(-1)':'none')+'!important'}
+  land.style.left=px.toFixed(1)+'px'; land.style.top=py.toFixed(1)+'px'; end.classList.toggle('side',narrow);
+  var start=hr.bottom-rr.top-70, stop=er.top-rr.top+py, target=Math.max(start,Math.min(stop,-rr.top+vh*.5)); if(y<0||performance.now()-t0<700){y=target; far=target} if(-rr.top<vh*.25){far=start; if(y>start){y+=(start-y)*.25}} if(target<far) target=far; else far=target;
+  if(eimg.naturalWidth&&!narrow){var sc=Math.max(sw/eimg.naturalWidth,sh/eimg.naturalHeight), dw=eimg.naturalWidth*sc, dh=eimg.naturalHeight*sc, il=Math.max(sw-dw,Math.min(0,sw*.5-WX*dw)), it=Math.max(sh-dh,Math.min(0,sh*.47-WY*dh)); eimg.style.cssText='width:'+dw.toFixed(1)+'px;height:'+dh.toFixed(1)+'px;left:'+il.toFixed(1)+'px;top:'+it.toFixed(1)+'px;inset:auto auto auto auto;left:'+il.toFixed(1)+'px;top:'+it.toFixed(1)+'px;max-width:none;object-fit:fill'}
   if(reduce){y=target} else {var gap=target-y; vy=Math.min(9+Math.max(0,gap-vh*.8)*.06,gap*.03); y+=vy; if(Math.abs(target-y)<.3){y=target;vy=0}}
   var st=Math.max(0,Math.min(1,vy/9)), isLanded=y>=stop-2;
-  var lnEl=root.querySelector('.ms-line'), lx=lnEl?lnEl.getBoundingClientRect().left-rr.left:rr.width/2, eT=er.top-rr.top-vh*.35, kx=Math.max(0,Math.min(1,(y-eT)/Math.max(1,stop-eT))); kx=kx*kx*(3-2*kx); var dxp=(rr.width/2-lx)*kx;
+  var dxp=0;
   drop.style.transform='translate3d(calc(-50% + '+dxp.toFixed(1)+'px),'+y.toFixed(1)+'px,0) scale('+(1-Math.abs(st)*.1).toFixed(3)+','+(1+Math.abs(st)*.28).toFixed(3)+')';
   if(isLanded!==landed){landed=isLanded; drop.classList.toggle('landed',landed); land.classList.toggle('on',landed)} if(er.top<vh*.45) end.classList.add('on');
   for(var i=0;i<chs.length;i++){var cr=chs[i].getBoundingClientRect(), ny=cr.top-rr.top+cr.height*.5; if(cr.top<vh*.74) chs[i].classList.add('in'); chs[i].classList.toggle('lit',y>=ny-6)}

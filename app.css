@@ -1047,3 +1047,6 @@ body:has(#bag:not([hidden])) .toast{opacity:0!important}
 body.hdr-hide .wbar,body.hdr-hide .filters{top:0}
 body.hdr-hide .inf-side,body.hdr-hide .gal{top:28px}
 @media (max-width:760px){.wbar>span:empty{display:none}.wbar{padding-block:14px;row-gap:6px;background:rgba(255,255,255,.96)}}
+
+.ms-end.side::after{background:linear-gradient(rgba(26,23,48,0) 0,rgba(26,23,48,0) 34%,rgba(26,23,48,.85) 52%,#1a1730 61%)}
+.ms-end.side .ms-end-copy{padding-bottom:8vh}
