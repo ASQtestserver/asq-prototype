@@ -1029,3 +1029,6 @@ body:has(#bag:not([hidden])) .toast{opacity:0!important}
 
 @media (max-width:760px){#fontBtn{display:none!important}}
 @media (max-width:820px){html[dir="rtl"] .ms-line~.ms-drop,html[dir="rtl"] .ms-drop{right:8px}}
+
+.inf-body{min-width:0;overflow-wrap:anywhere}
+@media (max-width:900px){.inf{grid-template-columns:minmax(0,1fr)}}

@@ -2,10 +2,10 @@
 'use strict';
 var B=window.ASQ_BRAND, $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var app=$('#app'), hdr=$('#hdr');
-var P=[], byId={}, lang='ar', bag=[], FREE=250;
+var P=[], byId={}, lang='en', bag=[], FREE=250;
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.add('js');
-try{var sl=localStorage.getItem('asq-lang'); if(sl==='en'||sl==='ar') lang=sl;}catch(e){}
+try{var sl=localStorage.getItem('asq-lang2'); if(sl==='en'||sl==='ar') lang=sl;}catch(e){}
 
 /* ---------- copy ---------- */
 var T={
@@ -387,8 +387,8 @@ function world(slug){
   (kv?'<section class="wh kv w-'+slug+' tone-'+kv[1]+'" data-zone="light"><img id="kvImg" src="kv/'+slug+'.webp" alt="" style="--mx:'+kv[2]+'%"><div class="wh-copy side-'+kv[0]+'"'+(kv[3]?' style="--cl:'+kv[3]+'%"':'')+'><span class="eyebrow">'+t('col.eyebrow')+'</span><h1>'+collName(slug)+'</h1><p>'+((KVL[lang]||KVL.en)[slug]||L.line)+'</p></div></section>'
    :'<section class="wh plain" style="--tint:'+TINT[slug]+'"><div class="wh-copy"><span class="eyebrow">'+t('col.eyebrow')+'</span><h1>'+collName(slug)+'</h1><span class="num wh-n">'+it.length+' '+t('creations')+'</span></div>'+(rep&&img(rep)?'<div class="wh-art"><img src="'+img(rep)+'" alt=""></div>':'')+'</section>')+
   (picks.length?'<section class="picks"><div class="tier-h"><span>'+L.pick+'</span><i></i></div><div class="grid g3">'+picks.map(function(p){return card(p)}).join('')+'</div></section>':'')+
-  '<div class="wbar"><a class="link" href="#boutique">'+L.back+'</a>'+(kinds.length>1?'<div class="wsw">'+['',].concat(kinds).map(function(k){return '<button data-wk="'+k+'" aria-pressed="'+(WK===k)+'">'+(k?t('k.'+k):L.all)+'</button>'}).join('')+'</div>':'<span></span>')+'<span class="num wcount">'+list.length+' '+t('results')+'</span></div>'+
-  '<div class="grid">'+list.map(function(p){return card(p)}).join('')+'</div>'+
+  '<div class="wlist"><div class="wbar"><a class="link" href="#boutique">'+L.back+'</a>'+(kinds.length>1?'<div class="wsw">'+['',].concat(kinds).map(function(k){return '<button data-wk="'+k+'" aria-pressed="'+(WK===k)+'">'+(k?t('k.'+k):L.all)+'</button>'}).join('')+'</div>':'<span></span>')+'<span class="num wcount">'+list.length+' '+t('results')+'</span></div>'+
+  '<div class="grid">'+list.map(function(p){return card(p)}).join('')+'</div></div>'+
   '<a class="wnext" id="wNext" href="#w-'+nx+'" style="--tint:'+TINT[nx]+'"><canvas id="nfx" aria-hidden="true"></canvas><span>'+L.next+'</span><h2>'+collName(nx)+'</h2><p>'+((KVL[lang]||KVL.en)[nx]||L.line)+'</p><em class="wnext-go">'+L.enter+'</em></a></div>'+footer();
  initNext(nx);
 }
@@ -634,8 +634,8 @@ function openBag(){$('#bag').hidden=false} function closeBag(){$('#bag').hidden=
 var tt; function toast(m){var el=$('#toast'); el.textContent=m; el.classList.add('on'); clearTimeout(tt); tt=setTimeout(function(){el.classList.remove('on')},2200)}
 
 /* ---------- i18n + router ---------- */
-var AF=2; try{AF=+(localStorage.getItem('asq-af2')||2)||2}catch(e){}
-function applyFont(){document.documentElement.setAttribute('data-af',AF); var b=$('#fontBtn'); if(b){b.hidden=lang!=='ar'; b.textContent='خط '+AF+'/3'}}
+var AF=3;
+function applyFont(){document.documentElement.setAttribute('data-af',AF)}
 function applyLang(){
   document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr';
   $$('[data-i18n]').forEach(function(el){el.textContent=t(el.getAttribute('data-i18n'))});
@@ -702,10 +702,9 @@ function route(){
 window.addEventListener('hashchange',route);
 
 document.addEventListener('click',function(e){
-  var el=e.target.closest('#fontBtn,[data-kv],[data-wk],[data-jskip],[data-filter],[data-add],[data-f],[data-more],[data-clear],[data-opt],[data-fback],[data-fnext],[data-again],[data-close],[data-bq],[data-q],[data-thumb],[data-checkout],[data-notify],#langBtn,#bagBtn,#menuBtn,#searchBtn,#galMain');
+  var el=e.target.closest('[data-kv],[data-wk],[data-jskip],[data-filter],[data-add],[data-f],[data-more],[data-clear],[data-opt],[data-fback],[data-fnext],[data-again],[data-close],[data-bq],[data-q],[data-thumb],[data-checkout],[data-notify],#langBtn,#bagBtn,#menuBtn,#searchBtn,#galMain');
   if(!el) return;
   if(el.hasAttribute('data-wk')){WK=el.getAttribute('data-wk'); var sy=window.scrollY; world((location.hash||'').slice(3)); window.scrollTo(0,sy); observe(); return}
-  if(el.id==='fontBtn'){AF=AF%3+1; try{localStorage.setItem('asq-af2',AF)}catch(x){} applyFont(); return}
   if(el.hasAttribute('data-jskip')){var dw=$('#afterJourney')||$('#sec-house'); if(dw) window.scrollTo({top:dw.getBoundingClientRect().top+window.scrollY-40,behavior:'smooth'}); return}
   if(el.hasAttribute('data-filter')){ var f=JSON.parse(el.getAttribute('data-filter')); F={k:'',f:'',g:'',c:'',price:'',sort:'rec',q:'',n:24}; for(var k in f) F[k]=f[k]; if(location.hash==='#shop'){e.preventDefault(); route()} return }
   if(el.hasAttribute('data-add')){ e.preventDefault(); var q=el.hasAttribute('data-useqty')?(+($('#qty')||{}).textContent||1):1; addToBag(el.getAttribute('data-add'),q); return }
@@ -725,7 +724,7 @@ document.addEventListener('click',function(e){
   if(el.hasAttribute('data-checkout')){toast(t('bag.note')); return}
   if(el.hasAttribute('data-notify')){toast(t('notify')); return}
   if(el.hasAttribute('data-close')){closeBag(); return}
-  if(el.id==='langBtn'){ lang=lang==='ar'?'en':'ar'; try{localStorage.setItem('asq-lang',lang)}catch(x){} applyLang(); var y=window.scrollY; route(); drawBag(); if((location.hash||'#home')==='#home') window.scrollTo(0,y); return}
+  if(el.id==='langBtn'){ lang=lang==='ar'?'en':'ar'; try{localStorage.setItem('asq-lang2',lang)}catch(x){} applyLang(); var y=window.scrollY; route(); drawBag(); if((location.hash||'#home')==='#home') window.scrollTo(0,y); return}
   if(el.id==='bagBtn'){openBag(); return}
   if(el.id==='menuBtn'){var m=$('#mmenu'); m.hidden=!m.hidden; return}
   if(el.id==='searchBtn'){ if(location.hash!=='#shop'){location.hash='#shop'} setTimeout(function(){var s=$('#fSearch'); if(s) s.focus()},120); return}
