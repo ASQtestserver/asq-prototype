@@ -747,7 +747,7 @@ var loaded=false, loaderDone=false;
 function start(){ if(!loaded||!loaderDone) return; }
 fetch('products.json').then(function(r){return r.json()}).then(function(d){
   P=d; P.forEach(function(p){byId[p.id]=p});
-  try{var sb=JSON.parse(localStorage.getItem('asq-bag')||'[]'); if(Array.isArray(sb)) bag=sb.filter(function(b){return byId[b.id]})}catch(e){}
+  try{var sb=JSON.parse(localStorage.getItem('asq-bag')||'[]'); if(Array.isArray(sb)) bag=sb.filter(function(b){return b&&byId[b.id]}).map(function(b){return {id:String(b.id),q:Math.max(1,Math.min(99,parseInt(b.q,10)||1))}})}catch(e){}
   if(location.hash==='#finder'){step=0}
   route(); drawBag(); for(var ti=0;ti<NT;ti++) loadPack('t'+ti,'T');
 }).catch(function(){ app.innerHTML='<div class="page-top"><h1>ASQ</h1><p class="lead">The catalogue could not load. Reload the page.</p></div>' });
