@@ -1041,3 +1041,9 @@ body:has(#bag:not([hidden])) .toast{opacity:0!important}
  .land.res .l-q h1{font-size:46px;line-height:1.1}
  html[lang="ar"] .land.res .l-q h1{font-size:40px;line-height:1.4}
 }
+
+/* sticky bars sit flush under the header, and slide to the top edge when the header hides */
+.wbar,.filters,.inf-side,.gal{transition:top .45s var(--ease)}
+body.hdr-hide .wbar,body.hdr-hide .filters{top:0}
+body.hdr-hide .inf-side,body.hdr-hide .gal{top:28px}
+@media (max-width:760px){.wbar>span:empty{display:none}.wbar{padding-block:14px;row-gap:6px;background:rgba(255,255,255,.96)}}

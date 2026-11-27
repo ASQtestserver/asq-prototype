@@ -116,7 +116,7 @@ setSvg($('#lgWide'),B.horizontal); setSvg($('#lgMark'),B.emblem);
 var lastY=0, ticking=false;
 function onScroll(){ if(ticking) return; ticking=true; requestAnimationFrame(function(){ ticking=false; var y=window.scrollY;
   hdr.classList.toggle('scrolled',y>24);
-  hdr.classList.toggle('hide',y>lastY&&y>420&&$('#mmenu').hidden); lastY=y;
+  hdr.classList.toggle('hide',y>lastY&&y>420&&$('#mmenu').hidden); document.body.classList.toggle('hdr-hide',hdr.classList.contains('hide')); lastY=y;
   var z=$$('[data-zone]'), mode=null; for(var i=0;i<z.length;i++){var r=z[i].getBoundingClientRect(); if(r.top<=40&&r.bottom>40){mode=z[i].getAttribute('data-zone')}}
   if(mode){hdr.classList.toggle('on-light',mode==='light'); hdr.classList.toggle('on-dark',mode!=='light')}
   if(!reduce){ var hb=$('.hero-bg'); if(hb&&y<1200) hb.style.transform='translate3d(0,'+(y*.16)+'px,0) scale('+(1+y*.00012)+')';
@@ -689,7 +689,7 @@ function article(id){ withInfo(function(){ var L=INF[lang]||INF.en, A=INFO.artic
    '<div class="jr-next"><span>'+L.next+'</span><div class="jr-grid">'+nx.map(function(n){return jCard(n)}).join('')+'</div></div></div>'+footer()+'</div>';
 })}
 function route(){
-  var h=(location.hash||'#home').slice(1); $('#mmenu').hidden=true; closeBag(); hdr.classList.remove('hide');
+  var h=(location.hash||'#home').slice(1); $('#mmenu').hidden=true; closeBag(); hdr.classList.remove('hide'); document.body.classList.remove('hdr-hide');
   var keepScroll=false;
   if(h==='collections') h='boutique'; if(h==='house') h='maison'; if(h==='finder'||h==='match'||h==='composing') h='find';
   if(h==='shop') shop(); else if(h==='boutique') boutique(); else if(h==='maison') maison(); else if(h.indexOf('w-')===0) world(h.slice(2));
