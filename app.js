@@ -10,7 +10,7 @@ try{var sl=localStorage.getItem('asq-lang2'); if(sl==='en'||sl==='ar') lang=sl;}
 /* ---------- copy ---------- */
 var T={
 en:{
- 'nav.home':'Home','nav.shop':'Boutique','nav.collections':'Collections','nav.finder':'Find your scent','nav.house':'La Maison',
+ 'nav.home':'Home','nav.shop':'Boutique','nav.collections':'Collections','nav.finder':'Find your scent','nav.house':'La Maison','nav.journal':'Journal',
  'hero.eyebrow':'Makkah, since 1852','hero.h1':'Masters of the <em>royal scent</em>','hero.p':'From the bark of the oud tree to a single drop of musk, a house that has shaped fragrance for more than a century and a half.','hero.cta1':'Find your scent','hero.cta2':'Enter the collection','scroll':'Scroll',
  'house.eyebrow':'The house','house.h2':'A craft handed down','house.p':'The story began in 1852 in Makkah. Since then the house has chosen its oud, musk, rose and amber with care, and blended them with the patience of a maker who knows that scent is memory.','fact1':'Year founded','fact2':'Branches in the Kingdom and beyond','fact3':'Creations in the store',
  'mat.eyebrow':'The materials','mat.h2':'Shop by what you love',
@@ -41,7 +41,7 @@ en:{
  'bag.title':'Your bag','bag.empty':'Your bag is empty.','bag.away':'{x} away from free delivery','bag.free':'You have free delivery','bag.sub':'Subtotal','bag.checkout':'Checkout','bag.note':'Prototype: checkout continues on Salla.','bag.samples':'Free samples are added to every order.','remove':'Remove'
 },
 ar:{
- 'nav.home':'الرئيسية','nav.shop':'المتجر','nav.collections':'المجموعات','nav.finder':'اكتشف عطرك','nav.house':'قصتنا',
+ 'nav.home':'الرئيسية','nav.shop':'المتجر','nav.collections':'المجموعات','nav.finder':'اكتشف عطرك','nav.house':'قصتنا','nav.journal':'المدونة',
  'hero.eyebrow':'مكة المكرمة، منذ 1852','hero.h1':'سادة <em>العطر الملكي</em>','hero.p':'من لحاء العود إلى قطرة المسك، دار تصوغ العطر منذ أكثر من قرن ونصف.','hero.cta1':'اكتشف عطرك','hero.cta2':'ادخل المجموعة','scroll':'مرّر',
  'house.eyebrow':'الدار','house.h2':'حرفة تتوارثها الأجيال','house.p':'بدأت الحكاية عام 1852 في مكة المكرمة. منذ ذلك اليوم والدار تختار العود والمسك والورد والعنبر بعناية، وتمزجها بصبر صانعٍ يعرف أن العطر ذاكرة.','fact1':'سنة التأسيس','fact2':'فرع داخل المملكة وخارجها','fact3':'إبداعاً في المتجر',
  'mat.eyebrow':'الخامات','mat.h2':'تسوّق بما تحب',
@@ -673,7 +673,7 @@ function iBlocks(bl,ids){var n=0; return bl.map(function(b){
   return '<p>'+esc(b[1])+'</p>'}).join('')}
 function iCare(L){return '<div class="inf-care"><b>'+L.need+'</b><p>'+L.need_p+'</p><span>'+L.call+'</span><a class="ft-wa num" dir="ltr" href="https://wa.me/966920007173" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-2-1.200 7.400 7.400 0 0 1-1.400-1.700c-.1-.200 0-.400.100-.500l.400-.400.200-.400a.500.500 0 0 0 0-.400c0-.100-.600-1.400-.800-1.900s-.400-.400-.600-.400h-.500a.900.900 0 0 0-.700.300 2.800 2.800 0 0 0-.900 2.100 4.900 4.900 0 0 0 1 2.600 11.200 11.200 0 0 0 4.300 3.800c.600.300 1.100.400 1.400.500a3.400 3.400 0 0 0 1.600.100 2.600 2.600 0 0 0 1.700-1.200 2.100 2.100 0 0 0 .100-1.200c0-.100-.200-.200-.400-.300Z"/></svg>920007173</a><span>'+L.mail+'</span><a dir="ltr" href="mailto:csonline@abdulsamadalqurashi.com" target="_blank" rel="noopener">csonline@abdulsamadalqurashi.com</a></div>'}
 function iTitle(k){return k==='vat'?(INF[lang]||INF.en).vat_h:((INFO.pages[k][lang]||INFO.pages[k].en).t)}
-function iTabs(cur){var L=INF[lang]||INF.en; return '<nav class="itabs" aria-label="'+L.help+'">'+IKEYS.map(function(k){return '<a href="#i-'+k+'"'+(k===cur?' class="on" aria-current="page"':'')+'>'+esc(iTitle(k))+'</a>'}).join('')+'<a href="#journal"'+(cur==='journal'?' class="on" aria-current="page"':'')+'>'+L.jr+'</a></nav>'}
+function iTabs(cur){var L=INF[lang]||INF.en; return '<nav class="itabs" aria-label="'+L.help+'">'+IKEYS.map(function(k){return '<a href="#i-'+k+'"'+(k===cur?' class="on" aria-current="page"':'')+'>'+esc(iTitle(k))+'</a>'}).join('')+'</nav>'}
 function iTabsFix(){var n=app.querySelector('.itabs'), o=n&&n.querySelector('.on'); if(o&&n.scrollWidth>n.clientWidth+2) n.scrollLeft=o.offsetLeft-(n.clientWidth-o.offsetWidth)/2}
 function iMore(L,cur){return '<div class="inf-more"><span>'+L.more+'</span>'+IKEYS.concat(['vat']).filter(function(k){return k!==cur}).map(function(k){return '<a href="#i-'+k+'">'+esc(iTitle(k))+'</a>'}).join('')+'<a href="#journal">'+L.jr+'</a></div>'}
 function info(k){ withInfo(function(){
@@ -696,11 +696,11 @@ function info(k){ withInfo(function(){
 })}
 function jCard(a,big){var x=a[lang]||a.en; return '<a class="jr-card'+(big?' big':'')+'" href="#j-'+a.id+'"><div class="jr-ph"><img loading="lazy" src="'+a.img+'" alt=""></div><div class="jr-tx"><span class="num">'+esc(x.d)+'</span><h3>'+esc(x.t)+'</h3>'+(big?'<p>'+esc(x.x)+'</p>':'')+'<em>'+(INF[lang]||INF.en).read+'</em></div></a>'}
 function journal(){ withInfo(function(){ var L=INF[lang]||INF.en, A=INFO.articles;
-  app.innerHTML='<div class="view zone-light" data-zone="light"><div class="page-top inf-top"><span class="itabs-e">'+L.help+'</span>'+iTabs('journal')+'<h1>'+L.jr+'</h1><p class="jr-lead">'+L.jr_p+'</p></div><div class="wrap jr">'+jCard(A[0],true)+'<div class="jr-grid">'+A.slice(1).map(function(a){return jCard(a)}).join('')+'</div></div>'+footer()+'</div>'; iTabsFix();
+  app.innerHTML='<div class="view zone-light" data-zone="light"><div class="page-top inf-top"><h1>'+L.jr+'</h1><p class="jr-lead">'+L.jr_p+'</p></div><div class="wrap jr">'+jCard(A[0],true)+'<div class="jr-grid">'+A.slice(1).map(function(a){return jCard(a)}).join('')+'</div></div>'+footer()+'</div>'; iTabsFix();
 })}
 function article(id){ withInfo(function(){ var L=INF[lang]||INF.en, A=INFO.articles, i=0; A.forEach(function(a,n){if(a.id===id) i=n}); var a=A[i], x=a[lang]||a.en;
   var nx=[A[(i+1)%A.length],A[(i+2)%A.length],A[(i+3)%A.length]];
-  app.innerHTML='<div class="view zone-light" data-zone="light"><div class="page-top inf-top jr-head"><span class="itabs-e">'+L.help+'</span>'+iTabs('journal')+'<div class="crumbs"><a href="#journal">'+L.jr+'</a><span>/</span><span class="num">'+esc(x.d)+'</span></div><h1>'+esc(x.t)+'</h1></div>'+
+  app.innerHTML='<div class="view zone-light" data-zone="light"><div class="page-top inf-top jr-head"><div class="crumbs"><a href="#journal">'+L.jr+'</a><span>/</span><span class="num">'+esc(x.d)+'</span></div><h1>'+esc(x.t)+'</h1></div>'+
    '<div class="wrap"><div class="jr-hero"><img src="'+a.img+'" alt=""></div><article class="inf-body jr-body">'+iBlocks(x.b,false)+'<a class="jr-back" href="#journal">'+L.all+'</a></article>'+
    '<div class="jr-next"><span>'+L.next+'</span><div class="jr-grid">'+nx.map(function(n){return jCard(n)}).join('')+'</div></div></div>'+footer()+'</div>'; iTabsFix();
 })}
