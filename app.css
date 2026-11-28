@@ -1064,3 +1064,8 @@ a.wnext-go{display:inline-block;z-index:1}
  .wt-img img{object-position:var(--mp,50%) 50%}
  .wf img{aspect-ratio:var(--ma,4/3);object-position:var(--mp,22%) 50%}
 }
+
+/* no single word left alone on a line, in either language */
+h1,h2,h3,h4,.eyebrow,summary,.wt-meta h3,.jr-tx h3,.card h3{text-wrap:balance}
+p,li,blockquote,.inf-facts span,.card-kind{text-wrap:pretty}
+@media (max-width:760px){.inf-faq summary{font-size:17px;grid-template-columns:28px 1fr 14px;gap:8px}html[lang="ar"] .inf-faq summary{font-size:16px}}
