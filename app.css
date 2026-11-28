@@ -1089,3 +1089,12 @@ html[lang="ar"] .itabs a{letter-spacing:0;font-size:15px;text-transform:none}
 .jr-hero{aspect-ratio:1000/525;max-width:1000px;margin-inline:auto}
 @media (max-width:560px){.jr-hero{aspect-ratio:1000/525}}
 @media (max-width:760px){.itabs{margin-inline:calc(var(--gut,22px)*-1);padding-inline:var(--gut,22px);gap:22px}.itabs a{padding:12px 0 13px}}
+
+/* journal covers: new 16:9 artwork */
+.jr-ph{aspect-ratio:16/9}
+.jr-ph img,.jr-hero img{object-fit:cover}
+.jr-hero{aspect-ratio:16/9;max-width:1200px}
+.jr-card .jr-ph img{transition:transform 1.4s var(--ease)}
+.jr-card:hover .jr-ph img{transform:scale(1.03)}
+.inf-img{max-width:min(100%,560px)}
+@media (max-width:560px){.jr-hero{aspect-ratio:16/9}}
