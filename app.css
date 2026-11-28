@@ -1069,3 +1069,23 @@ a.wnext-go{display:inline-block;z-index:1}
 h1,h2,h3,h4,.eyebrow,summary,.wt-meta h3,.jr-tx h3,.card h3{text-wrap:balance}
 p,li,blockquote,.inf-facts span,.card-kind{text-wrap:pretty}
 @media (max-width:760px){.inf-faq summary{font-size:17px;grid-template-columns:28px 1fr 14px;gap:8px}html[lang="ar"] .inf-faq summary{font-size:16px}}
+
+/* ---------- customer care tabs ---------- */
+.itabs-e{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--dusk);margin-bottom:14px}
+html[lang="ar"] .itabs-e{letter-spacing:0;font-size:13px}
+.itabs{display:flex;gap:clamp(18px,2.6vw,40px);border-bottom:1px solid var(--line);margin-bottom:clamp(26px,3.4vw,52px);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.itabs::-webkit-scrollbar{display:none}
+.itabs a{flex:none;white-space:nowrap;padding:14px 0 15px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);opacity:.5;border-bottom:1px solid transparent;margin-bottom:-1px;transition:opacity .3s,border-color .3s}
+html[lang="ar"] .itabs a{letter-spacing:0;font-size:15px;text-transform:none}
+.itabs a:hover{opacity:.85}
+.itabs a.on{opacity:1;border-bottom-color:var(--ink)}
+.jr-lead{margin:16px 0 0;color:var(--dusk);font-size:16px;max-width:60ch}
+.jr-head .crumbs{margin-bottom:14px}
+/* journal covers are shown whole, never cropped */
+.jr-ph{aspect-ratio:1000/525;background:var(--stone)}
+.jr-ph img,.jr-hero img{object-fit:contain;transition:none}
+.jr-card:hover .jr-ph img{transform:none}
+.jr-card:hover h3{color:#8a6c30}
+.jr-hero{aspect-ratio:1000/525;max-width:1000px;margin-inline:auto}
+@media (max-width:560px){.jr-hero{aspect-ratio:1000/525}}
+@media (max-width:760px){.itabs{margin-inline:calc(var(--gut,22px)*-1);padding-inline:var(--gut,22px);gap:22px}.itabs a{padding:12px 0 13px}}
