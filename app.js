@@ -332,7 +332,7 @@ function landing(find){
   if(!slug){location.hash='#boutique';return}
   var cand=worldItems(slug).filter(function(p){return p.img.length&&!p.oos}), inW=cand.map(function(p){return {p:p,s:score(p)}}).filter(function(x){return x.s>=0}).sort(function(a,b){return b.s-a.s}).slice(0,3).map(function(x){return x.p.id});
   if(inW.length<3){cand.slice().sort(function(a,b){return b.rc-a.rc}).forEach(function(p){if(inW.length<3&&inW.indexOf(p.id)<0) inW.push(p.id)})}
-  PICK={slug:slug,ids:inW};
+  PICK={slug:slug,ids:inW}; gcEv('finder-completed','Finder completed: '+slug);
   sec.classList.add('res'); st.textContent=L.world; hq.textContent=collName(slug); box.innerHTML=''; $('#lQ').classList.remove('out'); void $('#lQ').offsetWidth; $('#lQ').classList.add('in');
   if(fl){var c=pal[pal.length-1]; for(var k=0;k<18;k++){var an=k/18*6.2832; fl.splat(.5+Math.cos(an)*.02,.5+Math.sin(an)*.02,Math.cos(an)*120,Math.sin(an)*120,[c[0]*.3,c[1]*.3,c[2]*.3],.008)}}
   setTimeout(function(){ $('#lWhite').classList.add('on'); var t0=performance.now(); (function wf(now){var k=Math.min(1,(now-t0)/900); if(fl) fl.white=k*k; if(k<1) requestAnimationFrame(wf)})(t0); setTimeout(function(){location.hash='#w-'+slug},reduce?50:980) },reduce?300:1700); }
@@ -643,7 +643,7 @@ function drawBag(){
   $('#bagBody').innerHTML=bag.length?bag.map(function(b){var p=byId[b.id]; if(!p) return ''; return '<div class="bi">'+(img(p)?'<img src="'+img(p)+'" alt="">':'<span></span>')+'<div><h3>'+nm(p)+'</h3><div class="q"><button data-bq="-1" data-id="'+p.id+'" aria-label="-">−</button><span class="num">'+b.q+'</span><button data-bq="1" data-id="'+p.id+'" aria-label="+">+</button></div></div><b class="num">'+money(p.p*b.q)+'</b></div>'}).join(''):'<p class="lead" style="padding:40px 0">'+t('bag.empty')+'</p>';
   $('#bagFoot').innerHTML=bag.length?'<div class="ship"><span>'+(sub>=FREE?t('bag.free'):t('bag.away',{x:money(FREE-sub)}))+'</span><i style="--w:'+Math.min(100,sub/FREE*100)+'%"></i></div><div class="tot"><span>'+t('bag.sub')+'</span><span class="num">'+money(sub)+'</span></div><button class="btn solid" data-checkout>'+t('bag.checkout')+'</button><small>'+t('bag.samples')+' '+t('bag.note')+'</small>':'<a class="btn solid" href="#shop" data-close>'+t('hero.cta2')+'</a>';
 }
-function addToBag(id,q){var it=bag.filter(function(b){return b.id===id})[0]; if(it) it.q+=q; else bag.push({id:id,q:q}); saveBag(); drawBag(); toast(t('added')); openBag()}
+function addToBag(id,q){gcEv('added-to-bag','Added to bag: '+((byId[id]||{}).en||id));var it=bag.filter(function(b){return b.id===id})[0]; if(it) it.q+=q; else bag.push({id:id,q:q}); saveBag(); drawBag(); toast(t('added')); openBag()}
 function openBag(){$('#bag').hidden=false} function closeBag(){$('#bag').hidden=true}
 var tt; function toast(m){var el=$('#toast'); el.textContent=m; el.classList.add('on'); clearTimeout(tt); tt=setTimeout(function(){el.classList.remove('on')},2200)}
 
@@ -704,6 +704,15 @@ function article(id){ withInfo(function(){ var L=INF[lang]||INF.en, A=INFO.artic
    '<div class="wrap"><div class="jr-hero"><img src="'+a.img+'" alt=""></div><article class="inf-body jr-body">'+iBlocks(x.b,false)+'<a class="jr-back" href="#journal">'+L.all+'</a></article>'+
    '<div class="jr-next"><span>'+L.next+'</span><div class="jr-grid">'+nx.map(function(n){return jCard(n)}).join('')+'</div></div></div>'+footer()+'</div>'; iTabsFix();
 })}
+/* ---------- visit counter (only where gc.js is loaded) ---------- */
+var gcLast='', gcT=0;
+function gcSend(v){ try{ if(window.goatcounter&&goatcounter.count) goatcounter.count(v) }catch(e){} }
+function gcEv(k,title){ gcSend({event:true,path:k,title:title||k}) }
+function gcPage(h){ h=h||'home'; if(h===gcLast) return; gcLast=h; clearTimeout(gcT);
+  gcT=setTimeout(function(){ var p=h.indexOf('p-')===0?byId[h.slice(2)]:null, h1=app.querySelector('h1'), ti=p?(p.en||p.ar):h==='home'?'Landing page':h==='find'?'Find your scent':(h1?h1.textContent.replace(/\s+/g,' ').trim():h);
+    gcSend({path:'/'+h,title:(ti||h).slice(0,120)}) },700) }
+(function(){ var sec=0, marks=[[60,'stayed-1-min','Stayed over 1 minute'],[180,'stayed-3-min','Stayed over 3 minutes'],[600,'stayed-10-min','Stayed over 10 minutes']];
+  setInterval(function(){ if(document.visibilityState&&document.visibilityState!=='visible') return; sec+=5; while(marks.length&&sec>=marks[0][0]){var m=marks.shift(); gcEv(m[1],m[2])} },5000) })();
 function route(){
   var h=(location.hash||'#home').slice(1); $('#mmenu').hidden=true; closeBag(); hdr.classList.remove('hide'); document.body.classList.remove('hdr-hide');
   var keepScroll=false;
@@ -713,7 +722,7 @@ function route(){
   var dark=!!$('.view.zone-dark'); hdr.classList.remove('solid'); document.body.classList.toggle('is-land',!!$('#land')); hdr.classList.toggle('on-dark',dark); hdr.classList.toggle('on-light',!dark);
   if(pendingScroll){var el=document.getElementById(pendingScroll); pendingScroll=null; if(el){setTimeout(function(){el.scrollIntoView()},60)}}
   else if(!keepScroll) window.scrollTo(0,0);
-  lastRoute=h; observe();
+  lastRoute=h; observe(); gcPage(h);
 }
 window.addEventListener('hashchange',route);
 
