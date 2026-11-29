@@ -107,7 +107,7 @@ function runLoader(done){
   var now=new Date().getFullYear(), t0=null, dur=reduce?400:3300;
   function tick(ts){ if(!t0) t0=ts; var k=Math.min(1,(ts-t0)/dur), e=1-Math.pow(1-k,3);
     yr.textContent=Math.round(1852+(now-1852)*e); bar.style.width=(e*100)+'%';
-    if(k<1) requestAnimationFrame(tick); else { svg.classList.add('full'); setTimeout(function(){ el.classList.add('done'); done&&done(); }, reduce?50:750); } }
+    if(k<1) requestAnimationFrame(tick); else { svg.classList.add('full'); setTimeout(function(){ el.classList.add('done'); setTimeout(function(){document.body.classList.add('ready')},reduce?100:1150); done&&done(); }, reduce?50:750); } }
   requestAnimationFrame(tick);
 }
 
@@ -755,8 +755,10 @@ function start(){ if(!loaded||!loaderDone) return; }
 fetch('products.json').then(function(r){return r.json()}).then(function(d){
   P=d; P.forEach(function(p){byId[p.id]=p});
   try{var sb=JSON.parse(localStorage.getItem('asq-bag')||'[]'); if(Array.isArray(sb)) bag=sb.filter(function(b){return b&&byId[b.id]}).map(function(b){return {id:String(b.id),q:Math.max(1,Math.min(99,parseInt(b.q,10)||1))}})}catch(e){}
+  try{ if(!sessionStorage.getItem('asq-in')){ sessionStorage.setItem('asq-in','1'); if(location.hash&&location.hash!=='#home') history.replaceState(null,'',location.pathname+location.search) } }catch(e){}
   if(location.hash==='#finder'){step=0}
   route(); drawBag(); for(var ti=0;ti<NT;ti++) loadPack('t'+ti,'T');
 }).catch(function(){ app.innerHTML='<div class="page-top"><h1>ASQ</h1><p class="lead">The catalogue could not load. Reload the page.</p></div>' });
-runLoader();
+['click','pointerdown','touchstart','touchend'].forEach(function(ev){ window.addEventListener(ev,function(e){ if(document.body.classList.contains('ready')) return; e.stopPropagation(); if(ev==='click') e.preventDefault() },true) });
+runLoader(); setTimeout(function(){document.body.classList.add('ready')},9000);
 })();
