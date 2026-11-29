@@ -1098,3 +1098,11 @@ html[lang="ar"] .itabs a{letter-spacing:0;font-size:15px;text-transform:none}
 .jr-card:hover .jr-ph img{transform:scale(1.03)}
 .inf-img{max-width:min(100%,560px)}
 @media (max-width:560px){.jr-hero{aspect-ratio:16/9}}
+
+/* phone: customer care pages shown as a 2x2 set of buttons, all four visible, nothing to swipe */
+@media (max-width:760px){
+  .itabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:visible;border-bottom:0;margin-inline:0;padding-inline:0;margin-bottom:30px}
+  .itabs a{white-space:normal;display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:10px 8px;margin:0;border:1px solid var(--line);opacity:1;font-size:11px;letter-spacing:.12em;line-height:1.35;text-wrap:balance}
+  html[lang="ar"] .itabs a{font-size:14px;letter-spacing:0}
+  .itabs a.on{background:var(--ink);color:var(--paper,#fbf8f1);border-color:var(--ink)}
+}
